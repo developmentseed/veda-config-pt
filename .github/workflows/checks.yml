@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.8.0
+        uses: styfle/cancel-workflow-action@3d86a7cc43670094ac248017207be0295edbc31d # 0.8.0
         with:
           access_token: ${{ github.token }}
 
@@ -31,7 +31,7 @@ jobs:
       # to GH does not have access to the veda-ui submodule, we have to
       # manually check it out using a ssh deploy key.
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
       - name: Get submodules
         env:
           SSH_KEY_SUBMODULE: ${{secrets.DELTA_UI_FETCH_KEY}}
@@ -40,12 +40,12 @@ jobs:
           ssh-add - <<< "${SSH_KEY_SUBMODULE}"; git submodule update --init --recursive
 
       - name: Use Node.js ${{ env.NODE }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1
         with:
           node-version: ${{ env.NODE }}
 
       - name: Cache node_modules
-        uses: actions/cache@v2
+        uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2
         id: cache-node-modules
         with:
           path: |
@@ -62,11 +62,11 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
 
       # See comment on checks-yml - prep step
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
       - name: Get submodules
         env:
           SSH_KEY_SUBMODULE: ${{secrets.DELTA_UI_FETCH_KEY}}
@@ -75,12 +75,12 @@ jobs:
           ssh-add - <<< "${SSH_KEY_SUBMODULE}"; git submodule update --init --recursive
 
       - name: Use Node.js ${{ env.NODE }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1
         with:
           node-version: ${{ env.NODE }}
 
       - name: Cache node_modules
-        uses: actions/cache@v2
+        uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2
         id: cache-node-modules
         with:
           path: |
